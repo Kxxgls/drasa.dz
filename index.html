@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>???? ??????? ????????</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap');
+        
+        * {
+            font-family: 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff10" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,133.3C960,128,1056,96,1152,90.7C1248,85,1344,107,1392,117.3L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-hover:active {
+            transform: scale(0.98);
+        }
+        
+        .sidebar-item {
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin: 2px 0;
+        }
+        
+        .sidebar-item:active {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateX(-3px);
+        }
+        
+        .content-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            animation: modalSlideIn 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        @keyframes modalSlideIn {
+            from { 
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to { 
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            display: none;
+            animation: toastSlideUp 0.3s ease forwards;
+            z-index: 2000;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+            font-size: 14px;
+        }
+        
+        @keyframes toastSlideUp {
+            from {
+                transform: translateX(-50%) translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .level-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .primary-level { 
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+        }
+        .middle-level { 
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+        .secondary-level { 
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+        }
+        
+        .submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            margin: 4px 0;
+        }
+        
+        .submenu.open {
+            max-height: 300px;
+        }
+        
+        .rotate-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .rotate-icon.rotated {
+            transform: rotate(180deg);
+        }
+        
+        .loading-spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .pdf-viewer {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 2px dashed #dee2e6;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border-radius: 12px;
+            position: relative;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 14px;
+        }
+        
+        .btn-primary:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .stats-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+        
+        .mobile-sidebar {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 320px;
+            height: 100vh;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            z-index: 998;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+        }
+        
+        .mobile-sidebar.open {
+            right: 0;
+        }
+        
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 997;
+            display: none;
+        }
+        
+        .sidebar-overlay.show {
+            display: block;
+        }
+        
+        .search-input {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            padding-bottom: 80px;
+        }
+        
+        @media (min-width: 768px) {
+            .content-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .content-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 16px;
+                margin-bottom: 24px;
+            }
+        }
+        
+        .header-content {
+            padding: 16px;
+        }
+        
+        @media (min-width: 768px) {
+            .header-content {
+                padding: 24px;
+            }
+        }
+        
+        .main-content {
+            padding: 16px;
+        }
+        
+        @media (min-width: 768px) {
+            .main-content {
+                padding: 32px;
+            }
+        }
+        
+        .modal-content {
+            margin: 20px;
+            border-radius: 16px;
+            background: white;
+        }
+        
+        @media (min-width: 768px) {
+            .modal-content {
+                margin: 40px auto;
+                max-width: 90%;
+            }
+        }
+        
+        .floating-action-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+        
+        .file-input-label {
+            display: block;
+            padding: 10px 16px;
+            background: #f3f4f6;
+            border: 2px dashed #d1d5db;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .file-input-label:hover {
+            background: #e5e7eb;
+            border-color: #9ca3af;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+        
+        .download-complete {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 16px;
+        }
+        
+        .download-complete i {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="gradient-bg text-white">
+        <div class="header-content">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <i class="fas fa-graduation-cap text-3xl"></i>
+                    <div>
+                        <h1 class="text-xl font-bold">???? ??????? ????????</h1>
+                        <p class="text-blue-200 text-xs">????? ??????? ???????</p>
+                    </div>
+                </div>
+                <button onclick="toggleMobileSidebar()" class="md:hidden text-white">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <div class="relative flex-1">
+                    <input type="search" placeholder="???..." class="search-input w-full pr-10">
+                    <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-white/70"></i>
+                </div>
+                <button onclick="showAddModal()" class="btn-primary whitespace-nowrap">
+                    <i class="fas fa-plus ml-1"></i>?????
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleMobileSidebar()"></div>
+    <aside class="mobile-sidebar" id="mobileSidebar">
+        <div class="p-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-lg font-bold">???????</h2>
+                <button onclick="toggleMobileSidebar()" class="text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <nav>
+                <!-- ??????? ???????? -->
+                <div class="mb-6">
+                    <h3 class="text-sm font-bold text-white/80 mb-3">??????? ????????</h3>
+                    
+                    <!-- ??????? ?????????? -->
+                    <div class="mb-3">
+                        <button onclick="toggleSubmenu('primary-submenu')" class="sidebar-item w-full text-right flex justify-between items-center">
+                            <span class="flex items-center">
+                                <i class="fas fa-child ml-2"></i>
+                                <span>??????????</span>
+                            </span>
+                            <i class="fas fa-chevron-down rotate-icon text-sm" id="primary-icon"></i>
+                        </button>
+                        <div id="primary-submenu" class="submenu pr-4">
+                            <a href="#" onclick="filterByLevel('???????', '????? ?????? ???????'); toggleMobileSidebar();" class="block py-2 text-sm">????? ??????</a>
+                            <a href="#" onclick="filterByLevel('???????', '????? ??????? ???????'); toggleMobileSidebar();" class="block py-2 text-sm">????? ???????</a>
+                            <a href="#" onclick="filterByLevel('???????', '????? ??????? ???????'); toggleMobileSidebar();" class="block py-2 text-sm">????? ???????</a>
+                            <a href="#" onclick="filterByLevel('???????', '????? ??????? ???????'); toggleMobileSidebar();" class="block py-2 text-sm">????? ???????</a>
+                            <a href="#" onclick="filterByLevel('???????', '????? ??????? ???????'); toggleMobileSidebar();" class="block py-2 text-sm">????? ???????</a>
+                        </div>
+                    </div>
+
+                    <!-- ??????? ???????? -->
+                    <div class="mb-3">
+                        <button onclick="toggleSubmenu('middle-submenu')" class="sidebar-item w-full text-right flex justify-between items-center">
+                            <span class="flex items-center">
+                                <i class="fas fa-school ml-2"></i>
+                                <span>????????</span>
+                            </span>
+                            <i class="fas fa-chevron-down rotate-icon text-sm" id="middle-icon"></i>
+                        </button>
+                        <div id="middle-submenu" class="submenu pr-4">
+                            <a href="#" onclick="filterByLevel('?????', '????? ?????? ?????'); toggleMobileSidebar();" class="block py-2 text-sm">????? ??????</a>
+                            <a href="#" onclick="filterByLevel('?????', '????? ??????? ?????'); toggleMobileSidebar();" class="block py-2 text-sm">????? ???????</a>
+                            <a href="#" onclick="filterByLevel('?????', '????? ??????? ?????'); toggleMobileSidebar();" class="block py-2 text-sm">????? ???????</a>
+                            <a href="#" onclick="filterByLevel('?????', '????? ??????? ?????'); toggleMobileSidebar();" class="block py-2 text-sm">????? ???????</a>
+                        </div>
+                    </div>
+
+                    <!-- ??????? ???????? -->
+                    <div class="mb-3">
+                        <button onclick="toggleSubmenu('secondary-submenu')" class="sidebar-item w-full text-right flex justify-between items-center">
+                            <span class="flex items-center">
+                                <i class="fas fa-university ml-2"></i>
+                                <span>????????</span>
+                            </span>
+                            <i class="fas fa-chevron-down rotate-icon text-sm" id="secondary-icon"></i>
+                        </button>
+                        <div id="secondary-submenu" class="submenu pr-4">
+                            <a href="#" onclick="filterByLevel('?????', '????? ?????? ?????'); toggleMobileSidebar();" class="block py-2 text-sm">????? ??????</a>
+                            <a href="#" onclick="filterByLevel('?????', '????? ??????? ?????'); toggleMobileSidebar();" class="block py-2 text-sm">????? ???????</a>
+                            <a href="#" onclick="filterByLevel('?????', '????? ??????? ?????'); toggleMobileSidebar();" class="block py-2 text-sm">????? ???????</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="text-sm font-bold text-white/80 mb-3">??? ???????</h3>
+                    <div class="space-y-2">
+                        <a href="#" onclick="filterByType('????'); toggleMobileSidebar();" class="sidebar-item block flex items-center">
+                            <i class="fas fa-book ml-2"></i>??????
+                        </a>
+                        <a href="#" onclick="filterByType('????'); toggleMobileSidebar();" class="sidebar-item block flex items-center">
+                            <i class="fas fa-file-alt ml-2"></i>??????
+                        </a>
+                        <a href="#" onclick="filterByType('????????'); toggleMobileSidebar();" class="sidebar-item block flex items-center">
+                            <i class="fas fa-clipboard-check ml-2"></i>??????????
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-sm font-bold text-white/80 mb-3">??????</h3>
+                    <div class="space-y-2">
+                        <a href="#" onclick="filterBySubject('?????'); toggleMobileSidebar();" class="sidebar-item block">????? ???????</a>
+                        <a href="#" onclick="filterBySubject('??????'); toggleMobileSidebar();" class="sidebar-item block">????? ????????</a>
+                        <a href="#" onclick="filterBySubject('???????'); toggleMobileSidebar();" class="sidebar-item block">?????????</a>
+                        <a href="#" onclick="filterBySubject('????'); toggleMobileSidebar();" class="sidebar-item block">??????</a>
+                        <a href="#" onclick="filterBySubject('?????'); toggleMobileSidebar();" class="sidebar-item block">???????</a>
+                        <a href="#" onclick="filterBySubject('???????'); toggleMobileSidebar();" class="sidebar-item block">?????????</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb text-white/80">
+            <a href="#" onclick="resetFilters()" class="hover:text-white">
+                <i class="fas fa-home ml-1"></i>????????
+            </a>
+            <i class="fas fa-chevron-left text-xs"></i>
+            <span id="breadcrumb-level" class="text-white/60">?? ???????</span>
+            <span id="breadcrumb-type" class="text-white/60"></span>
+            <span id="breadcrumb-subject" class="text-white/60"></span>
+        </nav>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stats-card card-hover">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-xs">??????</p>
+                        <p class="text-2xl font-bold text-blue-600" id="totalLessons">0</p>
+                    </div>
+                    <i class="fas fa-book text-3xl text-blue-200"></i>
+                </div>
+            </div>
+            <div class="stats-card card-hover">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-xs">??????</p>
+                        <p class="text-2xl font-bold text-green-600" id="totalAssignments">0</p>
+                    </div>
+                    <i class="fas fa-file-alt text-3xl text-green-200"></i>
+                </div>
+            </div>
+            <div class="stats-card card-hover">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-xs">????????</p>
+                        <p class="text-2xl font-bold text-purple-600" id="totalExams">0</p>
+                    </div>
+                    <i class="fas fa-clipboard-check text-3xl text-purple-200"></i>
+                </div>
+            </div>
+            <div class="stats-card card-hover">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-xs">????????</p>
+                        <p class="text-2xl font-bold text-orange-600" id="totalContent">0</p>
+                    </div>
+                    <i class="fas fa-database text-3xl text-orange-200"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid" id="contentGrid">
+            <!-- Content cards will be dynamically inserted here -->
+        </div>
+    </main>
+
+    <!-- Floating Action Button -->
+    <button onclick="showAddModal()" class="floating-action-btn">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <!-- Add Content Modal -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-6">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-xl font-bold">????? ????? ????</h2>
+                        <p class="text-blue-100 text-sm mt-1">???? ??????? ?????</p>
+                    </div>
+                    <button onclick="closeModal()" class="text-white">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <form onsubmit="addContent(event)" class="p-6">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2 text-sm">???????</label>
+                        <input type="text" id="title" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2 text-sm">??????? ????????</label>
+                        <select id="level" required onchange="updateGradeOptions()" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 text-sm">
+                            <option value="">???? ???????</option>
+                            <option value="???????">???????</option>
+                            <option value="?????">?????</option>
+                            <option value="?????">?????</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2 text-sm">???? ???????</label>
+                        <select id="grade" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 text-sm">
+                            <option value="">???? ???? ?????</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2 text-sm">??? ???????</label>
+                        <select id="type" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 text-sm">
+                            <option value="">???? ?????</option>
+                            <option value="????">????</option>
+                            <option value="????">????</option>
+                            <option value="????????">????????</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2 text-sm">??????</label>
+                        <select id="subject" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 text-sm">
+                            <option value="">???? ??????</option>
+                            <option value="?????">????? ???????</option>
+                            <option value="??????">????? ????????</option>
+                            <option value="???????">?????????</option>
+                            <option value="????">??????</option>
+                            <option value="?????">???????</option>
+                            <option value="???????">?????????</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2 text-sm">????? ???????</label>
+                        <select id="semester" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 text-sm">
+                            <option value="">???? ?????</option>
+                            <option value="?????">????? ?????</option>
+                            <option value="??????">????? ??????</option>
+                            <option value="??????">????? ??????</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2 text-sm">?????</label>
+                        <textarea id="description" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 text-sm"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2 text-sm">??? PDF (???????)</label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="file" accept=".pdf">
+                            <label for="file" class="file-input-label">
+                                <i class="fas fa-cloud-upload-alt text-2xl text-gray-400 mb-2"></i>
+                                <p class="text-sm text-gray-600">???? ??? PDF ?? ????? ???</p>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-end space-x-3 space-x-reverse mt-6">
+                    <button type="button" onclick="closeModal()" class="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
+                        ?????
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-plus ml-1"></i>?????
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Content Modal -->
+    <div id="viewModal" class="modal">
+        <div class="modal-content">
+            <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-6">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-xl font-bold" id="viewTitle">??? ???????</h2>
+                        <p class="text-indigo-100 text-sm mt-1" id="viewSubtitle"></p>
+                    </div>
+                    <button onclick="closeViewModal()" class="text-white">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="p-6">
+                <div class="mb-6">
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800" id="viewType"></span>
+                        <span class="level-badge primary-level" id="viewGrade"></span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-gray-100 text-gray-800" id="viewSubject"></span>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h3 class="font-bold text-gray-800 mb-2 text-sm">
+                            <i class="fas fa-info-circle ml-1 text-blue-500"></i>?????:
+                        </h3>
+                        <p class="text-gray-700 text-sm leading-relaxed" id="viewDescription"></p>
+                    </div>
+                </div>
+                
+                <div class="pdf-viewer rounded-lg">
+                    <div class="text-center p-4">
+                        <i class="fas fa-file-pdf text-6xl text-red-500 mb-3"></i>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">?????? ?????</h3>
+                        <p class="text-gray-600 mb-4 text-sm">??? ????? ???? ??????? ?? ????? ???????</p>
+                        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                            <button onclick="startDownload()" class="btn-primary w-full sm:w-auto">
+                                <i class="fas fa-download ml-1"></i>????? ?????
+                            </button>
+                            <button onclick="openInNewTab()" class="btn-primary bg-gradient-to-r from-green-500 to-green-600 w-full sm:w-auto">
+                                <i class="fas fa-external-link-alt ml-1"></i>??? ?? ????? ????
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Progress Modal -->
+    <div id="downloadModal" class="modal">
+        <div class="modal-content">
+            <div class="text-center p-8">
+                <div class="loading-spinner mx-auto mb-4"></div>
+                <h3 class="text-lg font-bold text-gray-800 mb-2">???? ???????...</h3>
+                <p class="text-gray-600 mb-4 text-sm" id="downloadFileName">file.pdf</p>
+                <div class="progress-bar mb-3">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="text-sm text-gray-500" id="progressText">0%</p>
+                
+                <div id="downloadComplete" class="download-complete hidden">
+                    <i class="fas fa-check-circle"></i>
+                    <h4 class="text-lg font-bold mb-2">?? ??????? ?????!</h4>
+                    <p class="text-sm">?? ??? ????? ?? ???? ?????????</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle ml-2"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <script>
+        // Sample data storage
+        let contentData = [
+            {
+                id: 1,
+                title: "??? ?? ????? ?????",
+                type: "????",
+                level: "???????",
+                grade: "????? ??????? ???????",
+                subject: "?????",
+                semester: "?????",
+                description: "??? ???? ?????? ????? ???????? ???? ??????? ??????? ?????? ????? ?? ????? ???????.",
+                date: "2024-01-15",
+                hasFile: true,
+                fileName: "???_?????_?4.pdf",
+                fileUrl: "data:application/pdf;base64,JVBERi0xLjQKJdPr6eEKMSAwIG9iago8PAovVHlwZSAvQ2F0YWxvZwovUGFnZXMgMiAwIFIKPj4KZW5kb2JqCgoyIDAgb2JqCjw8Ci9UeXBlIC9QYWdlcwovS2lkcyBbMyAwIFJdCi9Db3VudCAxCj4+CmVuZG9iagoKMyAwIG9iago8PAovVHlwZSAvUGFnZQovUGFyZW50IDIgMCBSCi9SZXNvdXJjZXMgPDwKL0ZvbnQgPDwKL0YxIDQgMCBSCj4+Cj4+Ci9NZWRpYUJveCBbMCAwIDYxMiA3OTJdCi9Db250ZW50cyA1IDAgUgo+PgplbmRvYmoKCjQgMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL1N1YnR5cGUgL1R5cGUxCi9CYXNlRm9udCAvSGVsdmV0aWNhCj4+CmVuZG9iagoKNSAwIG9iago8PAovTGVuZ3RoIDQ0Cj4+CnN0cmVhbQpCVAovRjEgMTggVGYKMCAwIFRkCihTYW1wbGUgUERGIGNvbnRlbnQpIFRqCkVUCmVuZHN0cmVhbQplbmRvYmoKCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKMDAwMDAwMDI0NSAwMDAwMCBuIAowMDAwMDAwMzIzIDAwMDAwIG4gCnRyYWlsZXIKPDwKL1NpemUgNgovUm9vdCAxIDAgUgo+PgpzdGFydHhyZWYKNDE0CiUlRU9G"
+            },
+            {
+                id: 2,
+                title: "??? ?? ?????????",
+                type: "????",
+                level: "?????",
+                grade: "????? ?????? ?????",
+                subject: "???????",
+                semester: "??????",
+                description: "??? ?? ????? ???????? ???? ????????? ????????? ????????.",
+                date: "2024-01-14",
+                hasFile: true,
+                fileName: "???_???????_?1?.pdf",
+                fileUrl: "data:application/pdf;base64,JVBERi0xLjQKJdPr6eEKMSAwIG9iago8PAovVHlwZSAvQ2F0YWxvZwovUGFnZXMgMiAwIFIKPj4KZW5kb2JqCgoyIDAgb2JqCjw8Ci9UeXBlIC9QYWdlcwovS2lkcyBbMyAwIFJdCi9Db3VudCAxCj4+CmVuZG9iagoKMyAwIG9iago8PAovVHlwZSAvUGFnZQovUGFyZW50IDIgMCBSCi9SZXNvdXJjZXMgPDwKL0ZvbnQgPDwKL0YxIDQgMCBSCj4+Cj4+Ci9NZWRpYUJveCBbMCAwIDYxMiA3OTJdCi9Db250ZW50cyA1IDAgUgo+PgplbmRvYmoKCjQgMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL1N1YnR5cGUgL1R5cGUxCi9CYXNlRm9udCAvSGVsdmV0aWNhCj4+CmVuZG9iagoKNSAwIG9iago8PAovTGVuZ3RoIDQ0Cj4+CnN0cmVhbQpCVAovRjEgMTggVGYKMCAwIFRkCihNYXRoIGFzc2lnbm1lbnQgUERGKSBUagpFVAplbmRzdHJlYW0KZW5kb2JqCgp4cmVmCjAgNgo8PAovU2l6ZSA2Ci9Sb290IDEgMCBSCj4+CnN0YXJ0eHJlZgo0MTQKJSVFT0Y="
+            },
+            {
+                id: 3,
+                title: "?????? ????? ?????",
+                type: "????????",
+                level: "?????",
+                grade: "????? ??????? ?????",
+                subject: "????",
+                semester: "??????",
+                description: "?????? ???? ?? ???? ?????? ???? ???????? ????????? ????????.",
+                date: "2024-01-13",
+                hasFile: true,
+                fileName: "??????_????_?3?.pdf",
+                fileUrl: "data:application/pdf;base64,JVBERi0xLjQKJdPr6eEKMSAwIG9iago8PAovVHlwZSAvQ2F0YWxvZwovUGFnZXMgMiAwIFIKPj4KZW5kb2JqCgoyIDAgb2JqCjw8Ci9UeXBlIC9QYWdlcwovS2lkcyBbMyAwIFJdCi9Db3VudCAxCj4+CmVuZG9iagoKMyAwIG9iago8PAovVHlwZSAvUGFnZQovUGFyZW50IDIgMCBSCi9SZXNvdXJjZXMgPDwKL0ZvbnQgPDwKL0YxIDQgMCBSCj4+Cj4+Ci9NZWRpYUJveCBbMCAwIDYxMiA3OTJdCi9Db250ZW50cyA1IDAgUgo+PgplbmRvYmoKCjQgMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL1N1YnR5cGUgL1R5cGUxCi9CYXNlRm9udCAvSGVsdmV0aWNhCj4+CmVuZG9iagoKNSAwIG9iago8PAovTGVuZ3RoIDQ0Cj4+CnN0cmVhbQpCVAovRjEgMTggVGYKMCAwIFRkCihTY2llbmNlIGV4YW0gUERGKSBUagpFVAplbmRzdHJlYW0KZW5kb2JqCgp4cmVmCjAgNgo8PAovU2l6ZSA2Ci9Sb290IDEgMCBSCj4+CnN0YXJ0eHJlZgo0MTQKJSVFT0Y="
+            },
+            {
+                id: 4,
+                title: "??? ??????? ????????",
+                type: "????",
+                level: "???????",
+                grade: "????? ??????? ???????",
+                subject: "?????",
+                semester: "?????",
+                description: "??? ???? ?? ??????? ???????? ?? ??? ?????? ??? ????? ?????? ???????.",
+                date: "2024-01-12",
+                hasFile: false,
+                fileName: null
+            },
+            {
+                id: 5,
+                title: "??? ?? ????? ????????",
+                type: "????",
+                level: "?????",
+                grade: "????? ??????? ?????",
+                subject: "??????",
+                semester: "??????",
+                description: "Exercices de grammaire et conjugaison en français.",
+                date: "2024-01-11",
+                hasFile: true,
+                fileName: "devoir_francais_s2m.pdf",
+                fileUrl: "data:application/pdf;base64,JVBERi0xLjQKJdPr6eEKMSAwIG9iago8PAovVHlwZSAvQ2F0YWxvZwovUGFnZXMgMiAwIFIKPj4KZW5kb2JqCgoyIDAgb2JqCjw8Ci9UeXBlIC9QYWdlcwovS2lkcyBbMyAwIFJdCi9Db3VudCAxCj4+CmVuZG9iagoKMyAwIG9iago8PAovVHlwZSAvUGFnZQovUGFyZW50IDIgMCBSCi9SZXNvdXJjZXMgPDwKL0ZvbnQgPDwKL0YxIDQgMCBSCj4+Cj4+Ci9NZWRpYUJveCBbMCAwIDYxMiA3OTJdCi9Db250ZW50cyA1IDAgUgo+PgplbmRvYmoKCjQgMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL1N1YnR5cGUgL1R5cGUxCi9CYXNlRm9udCAvSGVsdmV0aWNhCj4+CmVuZG9iagoKNSAwIG9iago8PAovTGVuZ3RoIDQ0Cj4+CnN0cmVhbQpCVAovRjEgMTggVGYKMCAwIFRkCihGcmVuY2ggZGV2b2lyIFBERikgVGoKRVQKZW5kc3RyZWFtCmVuZG9iagoKeHJlZgowIDYKPDwKL1NpemUgNgovUm9vdCAxIDAgUgo+PgpzdGFydHhyZWYKNDE0CiUlRU9G"
+            }
+        ];
+
+        let currentFilter = { level: null, grade: null, type: null, subject: null };
+        let currentViewContent = null;
+
+        // Grade options for each level
+        const gradeOptions = {
+            '???????': [
+                '????? ?????? ???????',
+                '????? ??????? ???????',
+                '????? ??????? ???????',
+                '????? ??????? ???????',
+                '????? ??????? ???????'
+            ],
+            '?????': [
+                '????? ?????? ?????',
+                '????? ??????? ?????',
+                '????? ??????? ?????',
+                '????? ??????? ?????'
+            ],
+            '?????': [
+                '????? ?????? ?????',
+                '????? ??????? ?????',
+                '????? ??????? ?????'
+            ]
+        };
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            renderContent();
+            updateStats();
+        });
+
+        // Render content cards
+        function renderContent() {
+            const grid = document.getElementById('contentGrid');
+            grid.innerHTML = '';
+            
+            let filteredData = contentData;
+            
+            if (currentFilter.level) {
+                filteredData = filteredData.filter(item => item.level === currentFilter.level);
+            }
+            if (currentFilter.grade) {
+                filteredData = filteredData.filter(item => item.grade === currentFilter.grade);
+            }
+            if (currentFilter.type) {
+                filteredData = filteredData.filter(item => item.type === currentFilter.type);
+            }
+            if (currentFilter.subject) {
+                filteredData = filteredData.filter(item => item.subject === currentFilter.subject);
+            }
+            
+            filteredData.forEach((item, index) => {
+                setTimeout(() => {
+                    const card = createContentCard(item);
+                    grid.appendChild(card);
+                }, index * 50);
+            });
+            
+            if (filteredData.length === 0) {
+                grid.innerHTML = '<div class="col-span-full text-center py-8 text-white/70">?? ???? ????? ????? ?????</div>';
+            }
+        }
+
+        // Create content card
+        function createContentCard(item) {
+            const card = document.createElement('div');
+            card.className = 'content-card card-hover';
+            
+            const typeColors = {
+                '????': 'bg-blue-500 text-white',
+                '????': 'bg-green-500 text-white',
+                '????????': 'bg-purple-500 text-white'
+            };
+            
+            const typeIcons = {
+                '????': 'fa-book',
+                '????': 'fa-file-alt',
+                '????????': 'fa-clipboard-check'
+            };
+            
+            const levelClasses = {
+                '???????': 'primary-level',
+                '?????': 'middle-level',
+                '?????': 'secondary-level'
+            };
+            
+            card.innerHTML = `
+                <div class="p-4">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex flex-col gap-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold ${typeColors[item.type]}">
+                                <i class="fas ${typeIcons[item.type]} ml-1"></i>${item.type}
+                            </span>
+                            <span class="level-badge ${levelClasses[item.level]}">
+                                ${item.grade.replace('???????', '').replace('?????', '').replace('?????', '').trim()}
+                            </span>
+                        </div>
+                        <button onclick="deleteContent(${item.id})" class="text-red-500 p-1">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    
+                    <h3 class="text-lg font-bold text-gray-800 mb-3 line-clamp-2">${item.title}</h3>
+                    
+                    <div class="space-y-2 text-sm text-gray-600 mb-4">
+                        <p class="flex items-center">
+                            <i class="fas fa-book-open ml-2"></i>
+                            <span>${item.subject}</span>
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-calendar ml-2"></i>
+                            <span>${item.semester ? `????? ${item.semester}` : ''}</span>
+                        </p>
+                    </div>
+                    
+                    <p class="text-gray-700 mb-4 text-sm line-clamp-2">${item.description}</p>
+                    
+                    <div class="flex justify-between items-center pt-3 border-t border-gray-200">
+                        <button onclick="downloadContent(${item.id})" class="text-blue-600 text-sm font-medium ${!item.hasFile ? 'opacity-50' : ''}" 
+                                ${!item.hasFile ? 'disabled' : ''}>
+                            <i class="fas fa-download ml-1"></i>?????
+                        </button>
+                        <button onclick="viewContent(${item.id})" class="btn-primary text-xs px-4 py-2">
+                            <i class="fas fa-eye ml-1"></i>???
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Update statistics
+        function updateStats() {
+            const lessons = contentData.filter(item => item.type === '????').length;
+            const assignments = contentData.filter(item => item.type === '????').length;
+            const exams = contentData.filter(item => item.type === '????????').length;
+            const total = contentData.length;
+            
+            document.getElementById('totalLessons').textContent = lessons;
+            document.getElementById('totalAssignments').textContent = assignments;
+            document.getElementById('totalExams').textContent = exams;
+            document.getElementById('totalContent').textContent = total;
+        }
+
+        // Toggle mobile sidebar
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('mobileSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+
+        // Toggle submenu
+        function toggleSubmenu(submenuId) {
+            const submenu = document.getElementById(submenuId);
+            const icon = document.getElementById(submenuId.replace('-submenu', '-icon'));
+            
+            submenu.classList.toggle('open');
+            icon.classList.toggle('rotated');
+        }
+
+        // Filter functions
+        function filterByLevel(level, grade = null) {
+            currentFilter.level = level;
+            currentFilter.grade = grade;
+            updateBreadcrumb();
+            renderContent();
+        }
+
+        function filterByType(type) {
+            currentFilter.type = type;
+            updateBreadcrumb();
+            renderContent();
+        }
+
+        function filterBySubject(subject) {
+            currentFilter.subject = subject;
+            updateBreadcrumb();
+            renderContent();
+        }
+
+        // Update breadcrumb
+        function updateBreadcrumb() {
+            const levelEl = document.getElementById('breadcrumb-level');
+            const typeEl = document.getElementById('breadcrumb-type');
+            const subjectEl = document.getElementById('breadcrumb-subject');
+            
+            levelEl.textContent = currentFilter.grade || currentFilter.level || '?? ???????';
+            levelEl.className = currentFilter.level ? 'text-white' : 'text-white/60';
+            
+            typeEl.innerHTML = currentFilter.type ? `<i class="fas fa-chevron-left text-xs mx-1"></i>${currentFilter.type}` : '';
+            typeEl.className = currentFilter.type ? 'text-white' : 'text-white/60';
+            
+            subjectEl.innerHTML = currentFilter.subject ? `<i class="fas fa-chevron-left text-xs mx-1"></i>${currentFilter.subject}` : '';
+            subjectEl.className = currentFilter.subject ? 'text-white' : 'text-white/60';
+        }
+
+        // Reset filters
+        function resetFilters() {
+            currentFilter = { level: null, grade: null, type: null, subject: null };
+            updateBreadcrumb();
+            renderContent();
+        }
+
+        // Update grade options based on selected level
+        function updateGradeOptions() {
+            const level = document.getElementById('level').value;
+            const gradeSelect = document.getElementById('grade');
+            
+            gradeSelect.innerHTML = '<option value="">???? ????</option>';
+            
+            if (level && gradeOptions[level]) {
+                gradeOptions[level].forEach(grade => {
+                    const option = document.createElement('option');
+                    option.value = grade;
+                    option.textContent = grade;
+                    gradeSelect.appendChild(option);
+                });
+            }
+        }
+
+        // Modal functions
+        function showAddModal() {
+            document.getElementById('addModal').style.display = 'block';
+            toggleMobileSidebar(); // Close mobile sidebar if open
+        }
+
+        function closeModal() {
+            document.getElementById('addModal').style.display = 'none';
+            document.getElementById('title').value = '';
+            document.getElementById('level').value = '';
+            document.getElementById('grade').innerHTML = '<option value="">???? ???? ?????</option>';
+            document.getElementById('type').value = '';
+            document.getElementById('subject').value = '';
+            document.getElementById('semester').value = '';
+            document.getElementById('description').value = '';
+            document.getElementById('file').value = '';
+        }
+
+        // View content modal functions
+        function viewContent(id) {
+            const content = contentData.find(item => item.id === id);
+            if (!content) return;
+            
+            currentViewContent = content;
+            
+            document.getElementById('viewTitle').textContent = content.title;
+            document.getElementById('viewSubtitle').textContent = `${content.subject} - ${content.grade}`;
+            document.getElementById('viewType').innerHTML = `<i class="fas fa-book ml-1"></i>${content.type}`;
+            document.getElementById('viewGrade').textContent = content.grade.replace('???????', '').replace('?????', '').replace('?????', '').trim();
+            document.getElementById('viewSubject').textContent = content.subject;
+            document.getElementById('viewDescription').textContent = content.description;
+            
+            document.getElementById('viewModal').style.display = 'block';
+        }
+
+        function closeViewModal() {
+            document.getElementById('viewModal').style.display = 'none';
+            currentViewContent = null;
+        }
+
+        // Download functions
+        function downloadContent(id) {
+            const content = contentData.find(item => item.id === id);
+            if (!content || !content.hasFile) {
+                showToast('?? ???? ??? ???? ???????');
+                return;
+            }
+            
+            showDownloadModal(content.fileName);
+        }
+
+        function showDownloadModal(fileName) {
+            document.getElementById('downloadFileName').textContent = fileName;
+            document.getElementById('downloadModal').style.display = 'block';
+            document.getElementById('downloadComplete').classList.add('hidden');
+            
+            // Simulate download progress
+            let progress = 0;
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+            const downloadComplete = document.getElementById('downloadComplete');
+            
+            const interval = setInterval(() => {
+                progress += Math.random() * 20;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    
+                    // Show completion message
+                    setTimeout(() => {
+                        downloadComplete.classList.remove('hidden');
+                        setTimeout(() => {
+                            document.getElementById('downloadModal').style.display = 'none';
+                            showToast('?? ??????? ?????!');
+                            // Reset progress
+                            progressFill.style.width = '0%';
+                            progressText.textContent = '0%';
+                        }, 2000);
+                    }, 500);
+                }
+                progressFill.style.width = progress + '%';
+                progressText.textContent = Math.round(progress) + '%';
+            }, 200);
+        }
+
+        function startDownload() {
+            if (currentViewContent && currentViewContent.hasFile) {
+                // Create and trigger download
+                const link = document.createElement('a');
+                link.href = currentViewContent.fileUrl || '#';
+                link.download = currentViewContent.fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                showToast('???? ??? ???????...');
+            }
+        }
+
+        function openInNewTab() {
+            if (currentViewContent && currentViewContent.hasFile) {
+                // Open file in new tab
+                const newWindow = window.open('', '_blank');
+                
+                if (currentViewContent.fileUrl) {
+                    // If we have a data URL, create a simple PDF viewer
+                    newWindow.document.write(`
+                        <!DOCTYPE html>
+                        <html>
+                        <head>
+                            <title>${currentViewContent.fileName}</title>
+                            <style>
+                                body { margin: 0; padding: 20px; font-family: Arial, sans-serif; }
+                                .pdf-container { 
+                                    width: 100%; 
+                                    height: calc(100vh - 40px); 
+                                    border: 1px solid #ccc; 
+                                }
+                                embed { 
+                                    width: 100%; 
+                                    height: 100%; 
+                                }
+                            </style>
+                        </head>
+                        <body>
+                            <h2>${currentViewContent.title}</h2>
+                            <div class="pdf-container">
+                                <embed src="${currentViewContent.fileUrl}" type="application/pdf" />
+                            </div>
+                        </body>
+                        </html>
+                    `);
+                } else {
+                    // Fallback content
+                    newWindow.document.write(`
+                        <!DOCTYPE html>
+                        <html>
+                        <head>
+                            <title>${currentViewContent.fileName}</title>
+                            <style>
+                                body { 
+                                    margin: 0; 
+                                    padding: 20px; 
+                                    font-family: Arial, sans-serif; 
+                                    direction: rtl;
+                                }
+                                .content { 
+                                    max-width: 800px; 
+                                    margin: 0 auto; 
+                                }
+                            </style>
+                        </head>
+                        <body>
+                            <div class="content">
+                                <h1>${currentViewContent.title}</h1>
+                                <p><strong>??????:</strong> ${currentViewContent.subject}</p>
+                                <p><strong>????:</strong> ${currentViewContent.grade}</p>
+                                <p><strong>?????:</strong> ${currentViewContent.type}</p>
+                                <hr>
+                                <h3>?????:</h3>
+                                <p>${currentViewContent.description}</p>
+                            </div>
+                        </body>
+                        </html>
+                    `);
+                }
+                
+                newWindow.document.close();
+                showToast('?? ??? ????? ?? ????? ????');
+            }
+        }
+
+        // Add content
+        function addContent(event) {
+            event.preventDefault();
+            
+            const fileInput = document.getElementById('file');
+            const hasFile = fileInput.files.length > 0;
+            const fileName = hasFile ? fileInput.files[0].name : null;
+            
+            const newContent = {
+                id: contentData.length + 1,
+                title: document.getElementById('title').value,
+                type: document.getElementById('type').value,
+                level: document.getElementById('level').value,
+                grade: document.getElementById('grade').value,
+                subject: document.getElementById('subject').value,
+                semester: document.getElementById('semester').value,
+                description: document.getElementById('description').value,
+                date: new Date().toISOString().split('T')[0],
+                hasFile: hasFile,
+                fileName: fileName
+            };
+            
+            contentData.push(newContent);
+            renderContent();
+            updateStats();
+            closeModal();
+            showToast('??? ????? ??????? ?????!');
+        }
+
+        // Delete content
+        function deleteContent(id) {
+            if (confirm('?? ??? ????? ?? ??? ??? ????????')) {
+                contentData = contentData.filter(item => item.id !== id);
+                renderContent();
+                updateStats();
+                showToast('?? ??? ??????? ?????!');
+            }
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.style.display = 'block';
+            
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const addModal = document.getElementById('addModal');
+            const viewModal = document.getElementById('viewModal');
+            const downloadModal = document.getElementById('downloadModal');
+            
+            if (event.target == addModal) {
+                closeModal();
+            }
+            if (event.target == viewModal) {
+                closeViewModal();
+            }
+            if (event.target == downloadModal) {
+                document.getElementById('downloadModal').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
